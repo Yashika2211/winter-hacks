@@ -1,0 +1,50 @@
+.shelter {
+  background: var(--surface);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.shelter__head { display: flex; justify-content: space-between; gap: 0.75rem; align-items: flex-start; }
+.shelter__name { font-size: 1.25rem; }
+.badges { flex: none; }
+.badge {
+  display: inline-flex; align-items: center; gap: 0.25rem;
+  font-size: 1rem; font-weight: 700; letter-spacing: 0.04em;
+  padding: 0.125rem 0.5rem; border: var(--border) solid var(--muted); border-radius: 999px; color: var(--muted);
+}
+.badge .icon { width: 1rem; height: 1rem; }
+.badge--verified { color: var(--accent-text); border-color: var(--accent-text); }
+
+.shelter__beds { display: flex; align-items: center; gap: 0.75rem; }
+.shelter__window { width: 3rem; height: 3rem; color: var(--muted); }
+.shelter__count { font-family: var(--font-display); font-size: var(--fs-number); line-height: 1.1; }
+.shelter__count--full { color: var(--muted); }
+.shelter__of { font-size: 1rem; }
+.shelter__dist {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 0.25rem;
+  font-weight: 700; white-space: nowrap;
+}
+
+.shelter__fresh { display: flex; gap: 0.5rem; align-items: flex-start; color: var(--muted); }
+.shelter__fresh--stale { color: var(--stale); }
+.shelter__fresh--old { color: var(--old); }
+.shelter__fresh--stale .shelter__fresh, .shelter__fresh strong { font-weight: 700; }
+
+.shelter__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+/* The one memorable moment: a lit window. Everything else stays still. */
+.shelter--lit {
+  border-color: var(--marigold);
+  box-shadow: 0 0 0 1px var(--marigold), 0 0 22px 2px var(--glow);
+  animation: lantern 6s ease-in-out infinite alternate;
+}
+.shelter--lit .shelter__window { color: var(--marigold); filter: drop-shadow(0 0 6px var(--glow)); }
+.shelter--lit .shelter__count { color: var(--accent-text); }
+:root[data-theme="light"] .shelter--lit .shelter__window { color: #c98400; }
+
+@keyframes lantern {
+  from { box-shadow: 0 0 0 1px var(--marigold), 0 0 14px 1px var(--glow); }
+  to   { box-shadow: 0 0 0 1px var(--marigold), 0 0 30px 6px var(--glow); }
+}
