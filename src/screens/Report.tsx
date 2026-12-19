@@ -1,15 +1,18 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { api, NOTE_MAX } from "../api";
 import { Emergency } from "../components/Emergency";
 import { Icon } from "../components/Icon";
 import { useI18n } from "../i18n";
 import { useLocation } from "../location";
+import { mapEnabled } from "../mapConfig";
+import { CITY_CENTER } from "../mockData";
 import { go } from "../router";
 import { reportWaitMinutes, roundLatLon, sortByDistance } from "../rules";
 import { local } from "../storage";
 import type { LatLon, Shelter } from "../types";
 
 const SENT_KEY = "rb.reports.sent";
+const MapView = lazy(() => import("../components/MapView"));
 
 function readSent(): number[] {
   try {
@@ -25,6 +28,8 @@ export function Report({ shelters }: { shelters: Shelter[] | null }) {
   const loc = useLocation();
   const [note, setNote] = useState("");
   const [areaId, setAreaId] = useState<string | null>(null);
+  const [picked, setPicked] = useState<LatLon | null>(null);
+  const [mapFailed, setMapFailed] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(false);
   const [sentPos, setSentPos] = useState<LatLon | null>(null);
@@ -38,7 +43,8 @@ export function Report({ shelters }: { shelters: Shelter[] | null }) {
   const gpsOk = loc.status === "ok" || loc.status === "demo";
   const gpsFailed = loc.status === "denied" || loc.status === "unavailable";
   const area = shelters?.find((s) => s.id === areaId) ?? null;
-  const position: LatLon | null = gpsOk ? loc.pos : area ? { lat: area.lat, lon: area.lon } : null;
+  const usePinMap = mapEnabled && !mapFailed;
+  const position: LatLon | null = gpsOk ? loc.pos : picked ?? (area ? { lat: area.lat, lon: area.lon } : null);
 
   const nearest = useMemo(() => {
     const at = sentPos ?? position;
@@ -108,7 +114,22 @@ export function Report({ shelters }: { shelters: Shelter[] | null }) {
           <>
             <p className="row"><Icon name="alert" /><strong>{t("report.noGps")}</strong></p>
             <button className="btn" onClick={loc.request}><Icon name="refresh" />{t("report.retryGps")}</button>
-            {shelters && shelters.length > 0 && (
+            {usePinMap && (
+              <>
+                <p>{t("report.pinDrop")}</p>
+                <Suspense fallback={<p className="muted">{t("common.loading")}</p>}>
+                  <MapView
+                    center={shelters?.[0] ?? CITY_CENTER}
+                    zoom={13}
+                    shelters={shelters ?? []}
+                    onPick={setPicked}
+                    onError={() => setMapFailed(true)}
+                    label={t("map.alt")}
+                  />
+                </Suspense>
+              </>
+            )}
+            {!usePinMap && shelters && shelters.length > 0 && (
               <fieldset className="pick">
                 <legend>{t("report.pickNear")}</legend>
                 <p className="muted">{t("report.pickNearHint")}</p>
