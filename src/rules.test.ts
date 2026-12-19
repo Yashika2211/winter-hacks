@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   ageMinutes, claimable, clampBeds, distanceM, formatDistance, freshness, reportExpired,
-  roundCoord, roundLatLon, sortByDistance, visibleToVolunteers,
+  reportWaitMinutes, roundCoord, roundLatLon, sortByDistance, visibleToVolunteers,
 } from "./rules";
 import type { Report } from "./types";
 
@@ -129,5 +129,23 @@ describe("clampBeds", () => {
     expect(clampBeds(99, 20)).toBe(20);
     expect(clampBeds(7.6, 20)).toBe(8);
     expect(clampBeds(NaN, 20)).toBe(0);
+  });
+});
+
+describe("reportWaitMinutes", () => {
+  const t0 = now.getTime();
+  const min = (m: number) => t0 - m * 60000;
+  it("allows the first report", () => {
+    expect(reportWaitMinutes([], t0)).toBe(0);
+  });
+  it("asks for a 2 minute gap", () => {
+    expect(reportWaitMinutes([min(1)], t0)).toBe(1);
+    expect(reportWaitMinutes([min(2)], t0)).toBe(0);
+  });
+  it("limits to 3 an hour and says when the oldest one ages out", () => {
+    expect(reportWaitMinutes([min(50), min(30), min(10)], t0)).toBe(10);
+  });
+  it("ignores reports older than an hour", () => {
+    expect(reportWaitMinutes([min(90), min(80), min(70)], t0)).toBe(0);
   });
 });

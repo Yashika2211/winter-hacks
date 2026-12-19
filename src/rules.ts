@@ -76,3 +76,24 @@ export function clampBeds(n: number, capacity: number): number {
   if (!Number.isFinite(n)) return 0;
   return Math.max(0, Math.min(capacity, Math.round(n)));
 }
+
+export const REPORT_LIMIT = 3;
+export const REPORT_WINDOW_MS = HOUR_MS;
+export const REPORT_MIN_GAP_MS = 2 * 60 * 1000;
+
+/**
+ * Client-side rate limit per device: at most 3 reports an hour, 2 minutes apart.
+ * Returns 0 when allowed, otherwise how many whole minutes to wait.
+ * This is a courtesy check only; the backend must enforce its own limit.
+ */
+export function reportWaitMinutes(sentAt: readonly number[], nowMs: number): number {
+  const recent = sentAt.filter((t) => nowMs - t < REPORT_WINDOW_MS).sort((a, b) => a - b);
+  let waitMs = 0;
+  const last = recent[recent.length - 1];
+  if (last !== undefined) waitMs = Math.max(waitMs, REPORT_MIN_GAP_MS - (nowMs - last));
+  if (recent.length >= REPORT_LIMIT) {
+    const oldest = recent[recent.length - REPORT_LIMIT]!;
+    waitMs = Math.max(waitMs, REPORT_WINDOW_MS - (nowMs - oldest));
+  }
+  return waitMs <= 0 ? 0 : Math.ceil(waitMs / 60000);
+}
