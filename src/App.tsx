@@ -5,6 +5,7 @@ import { LocationProvider, useLocation } from "./location";
 import { useRoute } from "./router";
 import { Home, ReportBar } from "./screens/Home";
 import { Report } from "./screens/Report";
+import { Volunteer } from "./screens/Volunteer";
 import { local } from "./storage";
 import { useNow } from "./useNow";
 import { useShelters } from "./useShelters";
@@ -30,6 +31,7 @@ function Shell({ theme, onTheme }: { theme: Theme; onTheme: () => void }) {
         <Banners offline={shelters.offline} />
         {route === "home" && <Home data={shelters} now={now} />}
         {route === "report" && <Report shelters={shelters.shelters} />}
+        {route === "volunteer" && <Volunteer />}
       </main>
       {route === "home" && <ReportBar />}
       <BottomNav current={route} />
