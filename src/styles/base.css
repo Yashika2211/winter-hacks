@@ -60,3 +60,5 @@ textarea.input { min-height: 5rem; resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+.btn--emergency { background: var(--text); color: var(--bg); border-color: var(--text); min-height: 4rem; font-size: 1.25rem; }
