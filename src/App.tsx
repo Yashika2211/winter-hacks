@@ -4,6 +4,7 @@ import { LangContext, translate, type Key, type Lang } from "./i18n";
 import { LocationProvider, useLocation } from "./location";
 import { useRoute } from "./router";
 import { Home, ReportBar } from "./screens/Home";
+import { Report } from "./screens/Report";
 import { local } from "./storage";
 import { useNow } from "./useNow";
 import { useShelters } from "./useShelters";
@@ -28,6 +29,7 @@ function Shell({ theme, onTheme }: { theme: Theme; onTheme: () => void }) {
       <main className={`main ${route === "home" ? "main--has-report" : ""}`} id="main">
         <Banners offline={shelters.offline} />
         {route === "home" && <Home data={shelters} now={now} />}
+        {route === "report" && <Report shelters={shelters.shelters} />}
       </main>
       {route === "home" && <ReportBar />}
       <BottomNav current={route} />
