@@ -1,0 +1,72 @@
+@import "@fontsource/rozha-one/400.css";
+@import "@fontsource/mukta/400.css";
+@import "@fontsource/mukta/600.css";
+@import "@fontsource/mukta/700.css";
+
+:root {
+  /* Brand palette */
+  --night: #141b3a;
+  --dusk: #232c57;
+  --marigold: #f6a91b;
+  --ember: #d1332e;
+  --paper: #fff8ec;
+  --mist: #aeb6d3;
+
+  /* Type */
+  --font-display: "Rozha One", "Mukta", Georgia, serif;
+  --font-body: "Mukta", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-body: 1.125rem; /* 18px minimum */
+  --fs-small: 1.125rem;
+  --fs-title: 1.75rem;
+  --fs-hero: 2.25rem;
+  --fs-number: 2rem;
+
+  /* Space and shape */
+  --tap: 3.5rem; /* 56px, above the 52px minimum */
+  --gap: 1rem;
+  --radius: 0.875rem;
+  --radius-sm: 0.5rem;
+  --border: 2px;
+
+  /* Status colours: always paired with a word and a shape */
+  --ok: var(--marigold);
+  --stale: #ffc857;
+  --old: #9aa3c4;
+}
+
+/* Dark is the default (night use). */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--night);
+  --surface: var(--dusk);
+  --surface-2: #2c3768;
+  --text: var(--paper);
+  --muted: var(--mist);
+  --line: #4a5489;
+  --accent: var(--marigold);
+  --accent-ink: var(--night);
+  --accent-text: var(--marigold);
+  --focus: #ffffff;
+  --glow: rgba(246, 169, 27, 0.55);
+  --danger: var(--ember);
+  --danger-ink: var(--paper);
+}
+
+/* Light theme for bright sun. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--paper);
+  --surface: #ffffff;
+  --surface-2: #f3e9d4;
+  --text: var(--night);
+  --muted: #3f4879;
+  --line: #8a91b8;
+  --accent: var(--marigold);
+  --accent-ink: var(--night);
+  --accent-text: #7a4b00;
+  --focus: var(--night);
+  --glow: rgba(246, 169, 27, 0.6);
+  --stale: #8a5a00;
+  --old: #4f5780;
+}
