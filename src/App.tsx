@@ -3,6 +3,8 @@ import { Banners, BottomNav, Header } from "./components/Chrome";
 import { LangContext, translate, type Key, type Lang } from "./i18n";
 import { LocationProvider, useLocation } from "./location";
 import { useRoute } from "./router";
+import { About } from "./screens/About";
+import { MapScreen } from "./screens/MapScreen";
 import { Caretaker } from "./screens/Caretaker";
 import { Home, ReportBar } from "./screens/Home";
 import { Report } from "./screens/Report";
@@ -32,7 +34,9 @@ function Shell({ theme, onTheme }: { theme: Theme; onTheme: () => void }) {
         <Banners offline={shelters.offline} />
         {route === "home" && <Home data={shelters} now={now} />}
         {route === "report" && <Report shelters={shelters.shelters} />}
+        {route === "map" && <MapScreen shelters={shelters.shelters} now={now} />}
         {route === "volunteer" && <Volunteer />}
+        {route === "about" && <About />}
         {route === "caretaker" && <Caretaker shelters={shelters.shelters} onUpdated={shelters.reload} />}
       </main>
       {route === "home" && <ReportBar />}
