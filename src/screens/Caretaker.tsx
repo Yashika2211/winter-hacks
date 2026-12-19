@@ -22,7 +22,6 @@ export function Caretaker({ shelters, onUpdated }: { shelters: Shelter[] | null;
   useEffect(() => {
     if (shelter) setBeds(shelter.bedsFree);
     setMsg(null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   async function update() {
