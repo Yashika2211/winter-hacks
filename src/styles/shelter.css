@@ -48,3 +48,8 @@
   from { box-shadow: 0 0 0 1px var(--marigold), 0 0 14px 1px var(--glow); }
   to   { box-shadow: 0 0 0 1px var(--marigold), 0 0 30px 6px var(--glow); }
 }
+
+@media (max-width: 24rem) {
+  .shelter__count { font-size: 1.75rem; }
+  .shelter__window { width: 2.5rem; height: 2.5rem; }
+}
