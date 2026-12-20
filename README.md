@@ -51,7 +51,7 @@ The demo city **Sampleganj** is fictional. Its 5 shelters and 4 reports are labe
 | Data | **Amazon DynamoDB** (shelters, reports with a 6 hour TTL) |
 | Map tiles (optional) | **Amazon Location Service** style URL in `VITE_MAP_STYLE_URL` |
 
-The backend is the next step; the frontend already speaks this contract in `src/api.ts`:
+The backend lives in [`backend/`](backend/README.md) (CDK, Lambda, DynamoDB; tested, synthesizes, not yet deployed). The frontend speaks this contract in `src/api.ts`:
 
 ```
 GET  /shelters?lat&lon&radius          -> [Shelter]
@@ -89,6 +89,6 @@ Business rules are pure, tested functions in `src/rules.ts`: `freshness`, `claim
 - **This does not replace 112.** In an emergency, call 112.
 - The demo uses an in-memory mock; nothing is saved across page reloads in demo mode.
 - Volunteer access is a shared team code for now. A real deployment needs per-volunteer sign-in and server-side rate limits, abuse handling and an audit trail.
-- The caretaker PIN and volunteer code are checked by the backend, which does not exist yet.
+- The caretaker PIN and volunteer code are checked by the backend in `backend/`, which has not been deployed or load-tested yet.
 - Without a map key there is no pin-drop; if GPS fails, people pick the nearest shelter area instead.
 - Not yet tested on real iOS and low-end Android devices. Only Chromium has been run in Playwright.
