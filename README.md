@@ -2,6 +2,9 @@
 
 A bed for every cold night. Built for the WeMakeDevs x AWS Winter Hacks.
 
+**Live demo (sample data): https://yashika2211.github.io/winter-hacks/**
+Volunteer team code: `RAEN-DEMO`. Caretaker PIN: `1234`. Both are shown on screen in demo mode.
+
 ## The problem
 
 On cold nights in India, people sleep outside, often close to a government night shelter (*raen basera*) that has empty beds. Passers-by don't know the shelter exists, whether it has space, or who to tell.
@@ -43,6 +46,9 @@ Copy `.env.example` to `.env.local` to connect a backend and a map:
 The demo city **Sampleganj** is fictional. Its 5 shelters and 4 reports are labelled SAMPLE, and none of the names, addresses or phone numbers are real. Real shelters will be added from official lists, each with a source link, and shown as **Verified** only then.
 
 ## Where AWS fits
+
+> **Status:** the backend (`backend/`) and the Amplify build spec are written and tested, and `cdk synth` produces a valid template, but they are **not deployed yet**. The AWS account created for this project was stuck in "Free plan not started" (every service returned `SubscriptionRequiredException`) and the organizers have been contacted. The live demo above is hosted on GitHub Pages with built-in sample data in the meantime. The deploy is one command, documented in `backend/README.md`.
+
 
 | Piece | AWS service |
 | --- | --- |
