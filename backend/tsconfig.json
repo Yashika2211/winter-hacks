@@ -1,8 +1,26 @@
 {
   "compilerOptions": {
-    "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler",
-    "strict": true, "noUncheckedIndexedAccess": true, "skipLibCheck": true, "noEmit": true,
-    "types": ["node"], "isolatedModules": true
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": [
+      "node",
+      "vite/client"
+    ],
+    "isolatedModules": true
   },
-  "include": ["src", "test", "infra", "../src/rules.ts", "../src/types.ts"]
+  "include": [
+    "src",
+    "test",
+    "infra",
+    "../src/rules.ts",
+    "../src/types.ts",
+    "../src/api.ts",
+    "../src/mockData.ts",
+    "../src/vite-env.d.ts"
+  ]
 }
