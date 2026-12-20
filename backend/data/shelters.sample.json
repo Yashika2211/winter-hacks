@@ -1,0 +1,7 @@
+[
+  {
+    "id": "sample-1", "name": "SAMPLE Station Road Raen Basera", "nameHi": "नमूना स्टेशन रोड रैन बसेरा",
+    "lat": 26.8535, "lon": 80.9482, "phone": "+910000000001", "address": "SAMPLE: not a real place",
+    "capacity": 40, "bedsFree": 12, "verified": false, "pin": "1234"
+  }
+]
