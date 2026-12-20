@@ -51,7 +51,7 @@ The demo city **Sampleganj** is fictional. Its 5 shelters and 4 reports are labe
 | Data | **Amazon DynamoDB** (shelters, reports with a 6 hour TTL) |
 | Map tiles (optional) | **Amazon Location Service** style URL in `VITE_MAP_STYLE_URL` |
 
-The backend lives in [`backend/`](backend/README.md) (CDK, Lambda, DynamoDB; tested, synthesizes, not yet deployed). The frontend speaks this contract in `src/api.ts`:
+The backend lives in [`backend/`](backend/README.md) (CDK, Lambda, DynamoDB; tested end to end against this frontend's HTTP client, synthesizes, not yet deployed). The frontend speaks this contract in `src/api.ts`:
 
 ```
 GET  /shelters?lat&lon&radius          -> [Shelter]

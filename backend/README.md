@@ -17,7 +17,7 @@ Tables: `Shelters` (key `id`, retained on stack delete) and `Reports` (key `id`,
 
 ```bash
 npm install
-npm test            # 14 handler tests against an in-memory store with the same semantics
+npm test            # 19 tests: handler logic, plus the frontend's real HTTP client run against the handler over a local socket
 npm run typecheck
 npx cdk synth -c volunteerCode="any-8+-chars"   # builds the CloudFormation template locally
 ```
