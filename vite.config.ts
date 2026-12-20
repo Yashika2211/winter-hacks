@@ -31,11 +31,12 @@ function precache(): Plugin {
           !/\/icon-maskable\.svg$/.test(f) &&
           !/MapView-/.test(f), // the map engine is large; fetch it only when someone opens the map
       );
-      const list = ["/", ...keep];
+      // Paths are relative so the app works from the site root (Amplify) or a sub-path (GitHub Pages).
+      const list = ["./", ...keep.map((f) => f.replace(/^\//, ""))];
       const hash = createHash("sha1").update(keep.map((f) => f + statSync(join(outDir, f)).size).join()).digest("hex").slice(0, 10);
       const swPath = join(outDir, "sw.js");
       const src = readFileSync(swPath, "utf8")
-        .replace("/*__PRECACHE__*/ [\"/\"]", JSON.stringify(list))
+        .replace("/*__PRECACHE__*/ [\"./\"]", JSON.stringify(list))
         .replace("__VERSION__", hash);
       writeFileSync(swPath, src);
     },
@@ -43,6 +44,7 @@ function precache(): Plugin {
 }
 
 export default defineConfig({
+  base: process.env.VITE_BASE ?? "/",
   plugins: [precache()],
   build: { chunkSizeWarningLimit: 1100 },
   test: { environment: "node", include: ["src/**/*.test.ts"] },

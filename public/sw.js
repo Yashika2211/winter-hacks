@@ -7,10 +7,12 @@ const VERSION = "__VERSION__";
 const CACHE = `rb-shell-${VERSION}`;
 // Module scripts send an Origin header, which some servers answer with "Vary: Origin". Ignore it so cached files still match.
 const MATCH = { ignoreVary: true };
-const PRECACHE = /*__PRECACHE__*/ ["/"];
+const ROOT = self.registration.scope; // "/" on Amplify, "/winter-hacks/" on GitHub Pages
+const abs = (p) => new URL(p, ROOT).href;
+const PRECACHE = /*__PRECACHE__*/ ["./"];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE.map(abs))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
@@ -30,7 +32,7 @@ self.addEventListener("fetch", (event) => {
 
   // Page loads: try the network, fall back to the cached shell.
   if (req.mode === "navigate") {
-    event.respondWith(fetch(req).catch(() => caches.match("/index.html", MATCH).then((r) => r || caches.match("/", MATCH))));
+    event.respondWith(fetch(req).catch(() => caches.match(abs("index.html"), MATCH).then((r) => r || caches.match(abs("./"), MATCH))));
     return;
   }
 
